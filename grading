@@ -1,0 +1,73 @@
+
+def get_valid_marks(subject):
+    while True:
+        try:
+            marks = float(input(f"Enter marks for {subject} (0-100): "))
+
+            if marks < 0 or marks > 100:
+                print("Error: Marks must be between 0 and 100.")
+            else:
+                return marks
+
+        except ValueError:
+            print("Invalid input! Please enter numeric marks.")
+
+
+def calculate_grade(average):
+    if average >= 90:
+        return "A+"
+    elif average >= 80:
+        return "A"
+    elif average >= 70:
+        return "B"
+    elif average >= 60:
+        return "C"
+    elif average >= 50:
+        return "D"
+    else:
+        return "F"
+
+
+def generate_report():
+    subjects = ["English", "Mathematics", "Science",
+                "Computer", "Social"]
+
+    marks_list = []
+
+    print("\n===== STUDENT MARKS ENTRY =====")
+
+    for subject in subjects:
+        marks = get_valid_marks(subject)
+        marks_list.append(marks)
+
+    total = sum(marks_list)
+    average = total / 5
+    grade = calculate_grade(average)
+
+    print("\n========== STUDENT REPORT CARD ==========")
+
+    for subject, marks in zip(subjects, marks_list):
+        print(f"{subject:<15}: {marks:>6.2f}")
+
+    print("-----------------------------------------")
+    print(f"Total Marks     : {total:.2f} / 500")
+    print(f"Average         : {average:.2f}%")
+    print(f"Grade           : {grade}")
+
+    if grade == "F":
+        print("Result          : FAIL")
+    else:
+        print("Result          : PASS")
+
+    print("=========================================")
+
+
+# Main program
+while True:
+    generate_report()
+
+    choice = input("\nDo you want to enter another student? (yes/no): ")
+    
+    if choice.strip().lower() not in ["yes", "y"]:
+        print("\nThank you for using the grading system!")
+        break
